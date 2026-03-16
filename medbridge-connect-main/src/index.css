@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 180 5% 96%;
+    --foreground: 200 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 10%;
+
+    --primary: 186 96% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 180 10% 92%;
+    --secondary-foreground: 200 25% 10%;
+
+    --muted: 180 8% 90%;
+    --muted-foreground: 200 10% 45%;
+
+    --accent: 186 96% 28%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 12% 88%;
+    --input: 180 12% 88%;
+    --ring: 186 96% 28%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --hero-bg: 200 30% 8%;
+    --hero-foreground: 0 0% 98%;
+    --teal: 186 96% 28%;
+    --teal-light: 186 60% 90%;
+    --teal-glow: 186 96% 40%;
+    --urgency-critical: 0 84% 55%;
+    --urgency-high: 38 95% 55%;
+    --urgency-medium: 142 60% 45%;
+    --success: 142 70% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 186 96% 28%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 180 10% 95%;
+    --sidebar-accent-foreground: 200 25% 10%;
+    --sidebar-border: 180 12% 88%;
+    --sidebar-ring: 186 96% 28%;
+  }
+
+  .dark {
+    --background: 200 30% 6%;
+    --foreground: 0 0% 95%;
+    --card: 200 25% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 200 25% 10%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 186 80% 45%;
+    --primary-foreground: 200 30% 6%;
+    --secondary: 200 20% 15%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 200 20% 15%;
+    --muted-foreground: 200 10% 60%;
+    --accent: 186 80% 45%;
+    --accent-foreground: 200 30% 6%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 95%;
+    --border: 200 20% 18%;
+    --input: 200 20% 18%;
+    --ring: 186 80% 45%;
+    --sidebar-background: 200 25% 8%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 186 80% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 20% 12%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 200 20% 15%;
+    --sidebar-ring: 186 80% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  .hero-section {
+    background: hsl(var(--hero-bg));
+    color: hsl(var(--hero-foreground));
+  }
+
+  .teal-glow {
+    box-shadow: 0 0 30px hsl(var(--teal) / 0.3), 0 0 60px hsl(var(--teal) / 0.1);
+  }
+
+  .teal-border-glow {
+    border-color: hsl(var(--teal));
+    box-shadow: 0 0 0 3px hsl(var(--teal) / 0.15);
+  }
+
+  .badge-critical {
+    background: hsl(var(--urgency-critical));
+    color: white;
+  }
+
+  .badge-high {
+    background: hsl(var(--urgency-high));
+    color: white;
+  }
+
+  .badge-medium {
+    background: hsl(var(--urgency-medium));
+    color: white;
+  }
+
+  .badge-success {
+    background: hsl(var(--success));
+    color: hsl(var(--success-foreground));
+  }
+
+  .stat-card {
+    background: hsl(var(--hero-bg) / 0.6);
+    border: 1px solid hsl(var(--teal) / 0.2);
+    backdrop-filter: blur(20px);
+  }
+
+  .glass-card {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border));
+  }
+}
+
+@layer utilities {
+  @keyframes pulse-critical {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+  }
+  .animate-pulse-critical {
+    animation: pulse-critical 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes cta-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--teal) / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(var(--teal) / 0.6); }
+  }
+  .animate-cta-glow {
+    animation: cta-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes count-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
